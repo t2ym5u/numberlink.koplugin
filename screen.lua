@@ -278,6 +278,13 @@ function NumberlinkScreen:updateStatus(msg)
     self:refreshActionBar()
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle; a hint or the solution shown keeps it out of the records.
+function NumberlinkScreen:solveRecord()
+    if self.board:isShowingSolution() or not self.board:isSolved() then return nil end
+    return { size = T("%1×%1", self.board.n), level = self.plugin:getSetting("difficulty", "easy") }
+end
+
 -- Showing the solution can be hidden again, so only solving it ends the round.
 function NumberlinkScreen:isRoundOver()
     return self.board:isSolved()
